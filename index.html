@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For you 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- floating hearts background -->
+  <div class="bg" id="bg"></div>
+
+  <!-- music on/off -->
+  <button class="mute" id="mute" aria-label="Toggle music">🔊</button>
+
+  <main class="stage">
+
+    <!-- SCENE 0: tap to start (browsers need a tap before they allow sound) -->
+    <section class="scene active" id="scene-start">
+      <div class="cat">🎧</div>
+      <p class="line">Turn your sound on 🎵</p>
+      <button class="btn yes start-btn" id="start">Tap to begin 🌸</button>
+    </section>
+
+    <!-- SCENE 1: slow intro lines -->
+    <section class="scene" id="scene-intro">
+      <div class="cat">🐻</div>
+      <p class="line" id="intro-line"></p>
+    </section>
+
+    <!-- SCENE 2: envelope -->
+    <section class="scene" id="scene-envelope">
+      <p class="hint">I made something for you…</p>
+      <button class="envelope" id="envelope" aria-label="Open the letter">
+        <span class="env-flap"></span>
+        <span class="env-body"></span>
+        <span class="env-heart">💌</span>
+      </button>
+      <p class="tap">tap to open</p>
+    </section>
+
+    <!-- SCENE 3: the letter -->
+    <section class="scene" id="scene-letter">
+      <div class="letter">
+        <h1 id="letter-title"></h1>
+        <div id="letter-body"></div>
+        <p class="signature" id="signature"></p>
+
+        <div class="question" id="question">
+          <p id="question-text"></p>
+          <div class="buttons" id="buttons">
+            <button class="btn yes" id="yes">Yes 💗</button>
+            <button class="btn no" id="no">No 🥺</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: after she says yes -->
+    <section class="scene" id="scene-yes">
+      <div class="cat big">🐻💞🐰</div>
+      <h2 id="yes-title"></h2>
+      <p id="yes-text"></p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

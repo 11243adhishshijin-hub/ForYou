@@ -1,0 +1,255 @@
+:root {
+  --pink: #ffd6e7;
+  --pink-deep: #ff8fb8;
+  --rose: #ff5c93;
+  --cream: #fff8f3;
+  --text: #6b3f55;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: "Fredoka", sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, #ffe9f2 0%, #ffd6e7 45%, #e9dcff 100%);
+  overflow: hidden;
+}
+
+/* ---------- floating background ---------- */
+.bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+
+.float {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0.7;
+  animation: rise linear forwards;
+}
+
+@keyframes rise {
+  to { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+}
+
+/* ---------- layout ---------- */
+.stage {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.scene {
+  display: none;
+  text-align: center;
+  max-width: 480px;
+  width: 100%;
+}
+
+.scene.active {
+  display: block;
+  animation: fadeIn 1s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- intro ---------- */
+.cat {
+  font-size: 4.5rem;
+  animation: bob 2.4s ease-in-out infinite;
+}
+.cat.big { font-size: 5rem; margin-bottom: 10px; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-10px) rotate(3deg); }
+}
+
+.line {
+  margin-top: 18px;
+  font-size: 1.5rem;
+  min-height: 2.4em;
+  transition: opacity 0.6s ease;
+}
+.line.fade { opacity: 0; }
+
+/* ---------- envelope ---------- */
+.hint {
+  font-family: "Caveat", cursive;
+  font-size: 2rem;
+  margin-bottom: 26px;
+}
+
+.envelope {
+  position: relative;
+  width: 200px;
+  height: 140px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  animation: bob 2.6s ease-in-out infinite;
+}
+
+.env-body {
+  position: absolute;
+  inset: 0;
+  background: var(--pink-deep);
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(255, 92, 147, 0.35);
+}
+
+.env-flap {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 70px;
+  background: var(--rose);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 14px 14px 0 0;
+  z-index: 2;
+}
+
+.env-heart {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -20%);
+  font-size: 2.2rem;
+  z-index: 3;
+}
+
+.envelope:hover { transform: scale(1.05); }
+
+.tap {
+  margin-top: 26px;
+  font-size: 0.95rem;
+  opacity: 0.7;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse { 50% { opacity: 0.25; } }
+
+/* ---------- letter ---------- */
+.letter {
+  background: var(--cream);
+  border-radius: 24px;
+  padding: 30px 26px;
+  box-shadow: 0 14px 40px rgba(255, 92, 147, 0.3);
+  border: 3px dashed var(--pink-deep);
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.letter h1 {
+  font-family: "Caveat", cursive;
+  font-size: 2.4rem;
+  color: var(--rose);
+  margin-bottom: 14px;
+}
+
+#letter-body p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeIn 0.9s ease forwards;
+}
+
+.signature {
+  font-family: "Caveat", cursive;
+  font-size: 1.8rem;
+  text-align: right;
+  margin-top: 8px;
+  opacity: 0;
+}
+.signature.show { animation: fadeIn 1s ease forwards; }
+
+/* ---------- question & buttons ---------- */
+.question {
+  margin-top: 22px;
+  display: none;
+}
+.question.show { display: block; animation: fadeIn 1s ease both; }
+
+.question p {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.buttons {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  min-height: 56px;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn.yes {
+  background: var(--rose);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(255, 92, 147, 0.45);
+}
+.btn.yes:hover { transform: scale(1.1); }
+
+.btn.no {
+  background: #fff;
+  color: var(--text);
+  border: 2px solid var(--pink-deep);
+}
+
+/* ---------- yes scene ---------- */
+#scene-yes h2 {
+  font-family: "Caveat", cursive;
+  font-size: 2.6rem;
+  color: var(--rose);
+  margin-bottom: 10px;
+}
+#scene-yes p { font-size: 1.2rem; line-height: 1.5; }
+
+/* ---------- start button & mute ---------- */
+.start-btn { margin-top: 22px; }
+
+.mute {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: none;
+  box-shadow: 0 4px 12px rgba(255, 92, 147, 0.25);
+}
+.mute.show { display: block; }
+
+.confetti {
+  position: fixed;
+  top: -30px;
+  font-size: 1.6rem;
+  z-index: 5;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
